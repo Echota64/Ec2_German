@@ -1,0 +1,30 @@
+{
+  "name": "ZGA Deutsch \u2013 German A1\u2013B2",
+  "short_name": "ZGA Deutsch",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#14703a",
+  "lang": "de",
+  "description": "Learn German from A1 to B2 offline \u2013 for Zambians going to Germany.",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
