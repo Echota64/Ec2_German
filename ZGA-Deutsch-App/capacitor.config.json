@@ -1,0 +1,11 @@
+{
+  "appId": "zm.zga.deutsch",
+  "appName": "ZGA Deutsch",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#ffffff"
+  },
+  "ios": {
+    "backgroundColor": "#ffffff"
+  }
+}
