@@ -863,6 +863,555 @@ COURSE.placement = {
 COURSE.skills = { V: 'Vocabulary', G: 'Grammar', L: 'Listening', R: 'Reading', W: 'Writing', S: 'Conversation' };
 })(C.mc, C.gap, C.tr, C.ord, C.lis, C.rd, C.P, C.U, C.F);
 
+/* ZGA Deutsch – course content, part 3: extra A1 and A2 units. First option = correct. */
+(function (mc, gap, tr, ord, lis, rd, P, U, F) {
+var lv = function (id) { return COURSE.levels.filter(function (l) { return l.id === id; })[0]; };
+
+/* ============================ A1 extra ============================ */
+lv('A1').units.push(
+  {
+    id: 'a1u6', title: 'Kleidung & Wetter', sub: 'Clothes, colours, weather, ihn/sie/es',
+    gram: { t: 'Accusative pronouns & gefallen', h: `
+<p>To avoid repeating a noun, use a pronoun. In the accusative only <b>er → ihn</b> changes.</p>
+<table><tr><th>Noun</th><th>Nominative</th><th>Accusative</th><th>Example</th></tr>
+<tr><td>der Mantel</td><td>er</td><td><b>ihn</b></td><td>Der Mantel ist warm. Ich kaufe <b>ihn</b>.</td></tr>
+<tr><td>die Jacke</td><td>sie</td><td>sie</td><td>Die Jacke ist schön. Ich nehme <b>sie</b>.</td></tr>
+<tr><td>das Hemd</td><td>es</td><td>es</td><td>Das Hemd ist billig. Ich kaufe <b>es</b>.</td></tr>
+<tr><td>die Schuhe</td><td>sie</td><td>sie</td><td>Die Schuhe sind gut. Ich nehme <b>sie</b>.</td></tr></table>
+<p><b>gefallen</b> (to please) – the thing is the subject: Der Pullover gefällt <b>mir</b>. Die Schuhe gef<b>a</b>llen <b>mir</b>.</p>
+<p><b>Weather:</b> Es ist kalt / warm. Es regnet. Es schneit. Die Sonne scheint. German winters are often 0 °C or below – you will need a real winter coat (<b>Wintermantel</b>)!</p>` },
+    voc: [['die Kleidung', 'the clothes'], ['der Mantel', 'the coat'], ['die Jacke', 'the jacket'], ['der Pullover', 'the jumper / sweater'], ['die Hose', 'the trousers'], ['das Hemd', 'the shirt'], ['die Schuhe', 'the shoes'], ['rot / blau / grün', 'red / blue / green'], ['schwarz / weiß', 'black / white'], ['das Wetter', 'the weather'], ['Es regnet.', 'It is raining.'], ['Es ist kalt.', 'It is cold.'], ['Das gefällt mir.', 'I like that.'], ['die Größe', 'the size']],
+    ex: [
+      mc('Der Mantel ist warm. Ich kaufe ___.', ['ihn', 'er', 'es', 'ihm'], 'G', 'der Mantel → accusative pronoun ihn.'),
+      mc('Die Jacke ist schön. Ich nehme ___.', ['sie', 'ihn', 'es', 'er']),
+      mc('Die Schuhe ___ mir gut.', ['gefallen', 'gefällt', 'gefalle', 'gefällst'], 'G', 'die Schuhe = plural → gefallen.'),
+      gap('Das Hemd ist billig. Ich kaufe ___.', ['es']),
+      mc('“It is snowing.”', ['Es schneit.', 'Es regnet.', 'Die Sonne scheint.', 'Es ist warm.'], 'V'),
+      lis('Morgen wird es kalt und es regnet den ganzen Tag.', ['Cold and rainy all day', 'Warm and sunny', 'Cold with snow', 'Rain only in the morning'], 'What is the weather tomorrow?'),
+      tr('I like the blue jacket.', ['Die blaue Jacke gefällt mir', 'Mir gefällt die blaue Jacke', 'Ich mag die blaue Jacke']),
+      ord('Im Winter brauche ich einen warmen Mantel.', 'In winter I need a warm coat.'),
+      rd('Liebe Natasha, in Hamburg ist es jetzt sehr kalt, nur 2 Grad! Bring bitte einen warmen Mantel, Handschuhe und feste Schuhe mit. Ein Regenschirm ist auch gut, denn es regnet oft. Bis bald, Emma', 'Why should Natasha bring an umbrella?', ['It often rains.', 'It snows every day.', 'The sun is very strong.', 'Emma has none.'])
+    ],
+    dlg: { t: 'Buying a winter coat', who: 'Verkäufer', scene: 'It is your first November in Germany. You go to a clothes shop.',
+      lines: [
+        P('Guten Tag! Kann ich Ihnen helfen?', 'Good day! Can I help you?'),
+        U('Ja, bitte. Ich suche einen warmen Mantel.', ['Ja, bitte. Ich suche ein warmen Mantel.', 'der Mantel → einen (warmen) Mantel.']),
+        P('Welche Größe haben Sie?', 'What size are you?'),
+        U('Größe M, glaube ich.', ['Ich habe groß.', 'Größe means the size – say: Größe M / 38 …']),
+        P('Hier, dieser Mantel in Schwarz. Wie gefällt er Ihnen?', 'Here, this coat in black. How do you like it?'),
+        U('Er gefällt mir gut. Kann ich ihn anprobieren?', ['Er gefällt mich gut.', 'gefallen takes mir (dative), not mich.']),
+        P('Natürlich, die Kabine ist dort hinten.', 'Of course, the changing room is back there.'),
+        P('Und? Passt er?', 'So? Does it fit?'),
+        U('Ja, er passt perfekt. Ich nehme ihn.', ['Ja, er passt perfekt. Ich nehme er.', 'Accusative: Ich nehme ihn.'])
+      ] }
+  },
+  {
+    id: 'a1u7', title: 'Freizeit & Hobbys', sub: 'Free time, gern / lieber, vowel-change verbs',
+    gram: { t: 'Verbs with vowel change & gern', h: `
+<p>Some verbs change their vowel for <b>du</b> and <b>er/sie/es</b> only:</p>
+<table><tr><th></th><th>fahren</th><th>lesen</th><th>sprechen</th><th>essen</th><th>schlafen</th></tr>
+<tr><td>ich</td><td>fahre</td><td>lese</td><td>spreche</td><td>esse</td><td>schlafe</td></tr>
+<tr><td>du</td><td>f<b>ä</b>hrst</td><td>l<b>ie</b>st</td><td>spr<b>i</b>chst</td><td><b>i</b>sst</td><td>schl<b>ä</b>fst</td></tr>
+<tr><td>er/sie/es</td><td>f<b>ä</b>hrt</td><td>l<b>ie</b>st</td><td>spr<b>i</b>cht</td><td><b>i</b>sst</td><td>schl<b>ä</b>ft</td></tr>
+<tr><td>wir/sie/Sie</td><td>fahren</td><td>lesen</td><td>sprechen</td><td>essen</td><td>schlafen</td></tr></table>
+<p><b>gern – lieber – am liebsten</b> (like – prefer – like most):</p>
+<p class="ex">Ich spiele <b>gern</b> Fußball. Ich schwimme <b>lieber</b>. <b>Am liebsten</b> tanze ich.</p>
+<p>Germans love clubs (<b>Vereine</b>) – a football or choir club is a great way to make friends and practise German.</p>` },
+    voc: [['die Freizeit', 'free time'], ['das Hobby', 'the hobby'], ['Fußball spielen', 'to play football'], ['schwimmen', 'to swim'], ['tanzen', 'to dance'], ['singen', 'to sing'], ['lesen', 'to read'], ['kochen', 'to cook'], ['Rad fahren', 'to cycle'], ['gern', 'gladly (to like doing)'], ['lieber', 'rather / prefer'], ['am liebsten', 'most of all'], ['der Verein', 'the club'], ['der Chor', 'the choir']],
+    ex: [
+      mc('Er ___ jeden Abend ein Buch.', ['liest', 'lest', 'lesen', 'lies']),
+      mc('Du ___ sehr gut Deutsch!', ['sprichst', 'sprechst', 'spricht', 'sprechen'], 'G', 'sprechen → du sprichst.'),
+      gap('Sie ___ am Wochenende nach Köln. (fahren)', ['fährt'], 'fahren → sie fährt.'),
+      mc('Ich koche gern, aber ich esse ___.', ['lieber', 'gerner', 'am gern', 'mehr gern'], 'G'),
+      mc('What does “Am liebsten tanze ich.” mean?', ['Most of all I like dancing.', 'I don\'t like dancing.', 'I dance a little.', 'I prefer to sing.'], 'V'),
+      ord('Am Samstag spiele ich gern Fußball.', 'On Saturday I like to play football.'),
+      tr('Do you like cooking? (du)', ['Kochst du gern', 'Kochst du gerne']),
+      lis('Mein Bruder schläft am Sonntag immer lange.', ['He sleeps long on Sundays.', 'He works on Sundays.', 'He sleeps badly.', 'He gets up early on Sundays.']),
+      rd('Kunda wohnt seit drei Monaten in Dortmund. In seiner Freizeit spielt er in einem Fußballverein. Dort hat er schon viele Freunde gefunden. Am Sonntag singt er im Chor seiner Kirche.', 'Where has Kunda found many friends?', ['In the football club', 'In the choir', 'At work', 'In the German course'])
+    ],
+    dlg: { t: 'Joining a football club', who: 'Trainer Herr Schmitt', scene: 'You visit a local football club (Fußballverein) to ask about joining.',
+      lines: [
+        P('Hallo! Möchtest du bei uns mitspielen?', 'Hi! Would you like to play with us?'),
+        U('Ja, sehr gern! Ich spiele schon lange Fußball.', ['Ja, sehr gern! Ich spiele lange schon Fußball schon.', 'Keep it simple: Ich spiele schon lange Fußball.']),
+        P('Super. Auf welcher Position spielst du am liebsten?', 'Great. Which position do you like playing most?'),
+        U('Am liebsten spiele ich im Mittelfeld.', ['Am liebsten ich spiele im Mittelfeld.', 'Verb in position 2: Am liebsten spiele ich …']),
+        P('Wir trainieren dienstags und donnerstags um 19 Uhr. Hast du da Zeit?', 'We train on Tuesdays and Thursdays at 7 pm. Are you free then?'),
+        U('Dienstags ja, aber donnerstags arbeite ich leider.', ['Dienstags ja, aber donnerstags ich arbeite leider.', 'After donnerstags comes the verb: donnerstags arbeite ich.']),
+        P('Kein Problem. Komm einfach am Dienstag vorbei!', 'No problem. Just come by on Tuesday!'),
+        U('Danke, bis Dienstag!', ['Danke, bis gestern!', 'gestern = yesterday. Say: bis Dienstag!'])
+      ] }
+  },
+  {
+    id: 'a1u8', title: 'Nein, doch, kein', sub: 'Saying no: nicht, kein, doch',
+    gram: { t: 'Negation: nicht or kein?', h: `
+<p><b>kein</b> negates a noun with <i>ein</i> or with no article. It takes the endings of ein:</p>
+<p class="ex">Ich habe <b>ein</b> Auto. → Ich habe <b>kein</b> Auto.<br>Ich brauche <b>einen</b> Termin. → Ich brauche <b>keinen</b> Termin.<br>Ich habe Zeit. → Ich habe <b>keine</b> Zeit.</p>
+<p><b>nicht</b> negates everything else: verbs, adjectives, names, nouns with der/die/das.</p>
+<p class="ex">Ich komme <b>nicht</b>. · Das ist <b>nicht</b> teuer. · Das ist <b>nicht</b> der Bus nach Mitte.</p>
+<p><b>doch</b> = “yes” after a negative question:</p>
+<p class="ex">Kommst du <b>nicht</b>? – <b>Doch</b>, ich komme! · Hast du <b>keinen</b> Pass? – <b>Doch</b>, hier ist er.</p>` },
+    voc: [['nicht', 'not'], ['kein / keine', 'no / not a'], ['doch', 'yes (contradicting a negative)'], ['nichts', 'nothing'], ['niemand', 'nobody'], ['nie', 'never'], ['noch nicht', 'not yet'], ['nicht mehr', 'no longer'], ['das Auto', 'the car'], ['die Zeit', 'the time'], ['das Problem', 'the problem'], ['Das stimmt nicht.', 'That is not correct.']],
+    ex: [
+      mc('Ich habe ___ Auto.', ['kein', 'nicht', 'keine', 'keinen'], 'G', 'das Auto → kein Auto.'),
+      mc('Ich brauche ___ Termin.', ['keinen', 'kein', 'nicht', 'keine'], 'G', 'der Termin, accusative → keinen.'),
+      mc('Das Essen ist ___ teuer.', ['nicht', 'kein', 'keine', 'nichts']),
+      mc('Hast du keine Zeit? – ___, ich habe Zeit!', ['Doch', 'Ja', 'Nein', 'Nicht'], 'G', 'Yes to a negative question = Doch.'),
+      gap('Ich habe heute ___ Zeit. (no)', ['keine'], 'die Zeit → keine Zeit.'),
+      ord('Ich spreche noch nicht gut Deutsch.', 'I don\'t speak German well yet.'),
+      tr('I don\'t have a car.', ['Ich habe kein Auto']),
+      lis('Nein, das stimmt nicht. Ich wohne nicht mehr in Lusaka.', ['He no longer lives in Lusaka.', 'He still lives in Lusaka.', 'He never lived in Lusaka.', 'He will move to Lusaka.']),
+      rd('Am Montag ist die Sprachschule geschlossen. Es gibt keinen Unterricht. Am Dienstag beginnt der Kurs wie immer um 9 Uhr.', 'What happens on Monday?', ['There are no classes.', 'Classes start at 9.', 'The school opens late.', 'There is a test.'])
+    ],
+    dlg: { t: 'Wrong information on a form', who: 'Frau Albers', scene: 'A clerk at the job centre checks your details – some are wrong.',
+      lines: [
+        P('Sie wohnen in der Bergstraße 12, richtig?', 'You live at Bergstraße 12, right?'),
+        U('Nein, das stimmt nicht. Ich wohne in der Bergstraße 21.', ['Nein, das stimmt kein. Ich wohne in der Bergstraße 21.', 'Negating a verb → nicht: Das stimmt nicht.']),
+        P('Oh, Entschuldigung. Und Sie haben kein Auto?', 'Oh, sorry. And you don\'t have a car?'),
+        U('Nein, ich habe kein Auto. Ich fahre mit dem Bus.', ['Nein, ich habe nicht Auto.', 'Noun without article → kein: kein Auto.']),
+        P('Sprechen Sie kein Englisch?', 'Don\'t you speak English?'),
+        U('Doch, ich spreche sehr gut Englisch.', ['Ja, ich spreche sehr gut Englisch.', 'After a negative question, “yes” is Doch.']),
+        P('Gut, das ist für viele Stellen wichtig. Dann ist alles korrigiert.', 'Good, that\'s important for many jobs. Then everything is corrected.')
+      ] }
+  }
+);
+
+/* ============================ A2 extra ============================ */
+lv('A2').units.push(
+  {
+    id: 'a2u5', title: 'Feste & Geschenke', sub: 'Celebrations, dative verbs & pronouns',
+    gram: { t: 'Dative: to whom?', h: `
+<p>The <b>dative</b> answers <i>“to whom / for whom?”</i>. Verbs like <b>geben, schenken, schicken, zeigen</b> have a person (dative) and a thing (accusative).</p>
+<p class="ex">Ich schenke <b>meiner Mutter</b> (Dat.) <b>einen Schal</b> (Akk.).<br>Ich gebe <b>dem Kind</b> ein Buch.</p>
+<p>Some verbs <b>always</b> take the dative: <b>helfen, danken, gefallen, gehören, gratulieren, schmecken</b>.</p>
+<table><tr><th>Nom.</th><th>ich</th><th>du</th><th>er</th><th>sie</th><th>wir</th><th>ihr</th><th>sie/Sie</th></tr>
+<tr><td><b>Dat.</b></td><td>mir</td><td>dir</td><td>ihm</td><td>ihr</td><td>uns</td><td>euch</td><td>ihnen/Ihnen</td></tr></table>
+<p class="ex">Kannst du <b>mir</b> helfen? · Ich gratuliere <b>dir</b> zum Geburtstag! · Das Essen schmeckt <b>uns</b>.</p>
+<p>In Germany you don't congratulate before the birthday – it brings bad luck!</p>` },
+    voc: [['das Fest', 'the celebration / party'], ['der Geburtstag', 'the birthday'], ['Herzlichen Glückwunsch!', 'Congratulations! / Happy birthday!'], ['das Geschenk', 'the present'], ['schenken', 'to give (as a present)'], ['gratulieren', 'to congratulate'], ['einladen', 'to invite'], ['die Einladung', 'the invitation'], ['Weihnachten', 'Christmas'], ['Ostern', 'Easter'], ['die Hochzeit', 'the wedding'], ['feiern', 'to celebrate'], ['Frohe Weihnachten!', 'Merry Christmas!']],
+    ex: [
+      mc('Kannst du ___ helfen?', ['mir', 'mich', 'ich', 'mein']),
+      mc('Ich schenke ___ Vater eine Uhr.', ['meinem', 'meinen', 'mein', 'meiner'], 'G', 'Dative masculine: meinem Vater.'),
+      mc('Wir gratulieren ___ zum Geburtstag. (to her)', ['ihr', 'sie', 'ihm', 'ihnen']),
+      gap('Das Essen schmeckt ___ sehr gut. (us)', ['uns']),
+      mc('Gehört das Buch ___? – Ja, das ist mein Buch.', ['dir', 'dich', 'du', 'dein']),
+      ord('Ich schenke meiner Schwester ein Buch.', 'I am giving my sister a book.'),
+      tr('Happy birthday!', ['Herzlichen Glückwunsch zum Geburtstag', 'Alles Gute zum Geburtstag', 'Herzlichen Glückwunsch']),
+      lis('Vielen Dank für die Einladung! Ich komme gern zu deiner Party.', ['She accepts the party invitation.', 'She cannot come to the party.', 'She invites someone to a party.', 'She is planning a wedding.']),
+      rd('Einladung! Am Samstag, 14. Juni, feiere ich meinen 30. Geburtstag. Wir essen zusammen, es gibt sambisches und deutsches Essen. Bitte sagt mir bis Mittwoch Bescheid, ob ihr kommt. Eure Lweendo', 'What should the guests do by Wednesday?', ['Tell her if they are coming', 'Bring food', 'Buy a present', 'Call her mother'])
+    ],
+    dlg: { t: 'A colleague\'s birthday', who: 'Kollegin Anna', scene: 'Today is your colleague Anna\'s birthday. The team has a small celebration.',
+      lines: [
+        U('Liebe Anna, herzlichen Glückwunsch zum Geburtstag!', ['Liebe Anna, herzlichen Glückwunsch für Geburtstag!', 'zum Geburtstag (zu + dem).']),
+        P('Oh, danke schön! Das ist aber nett.', 'Oh, thank you! That\'s nice.'),
+        U('Wir haben hier ein kleines Geschenk für dich.', ['Wir haben hier ein kleines Geschenk für dir.', 'für takes the accusative: für dich.']),
+        P('Wow, ein Kochbuch mit afrikanischen Rezepten! Das gefällt mir sehr.', 'Wow, a cookbook with African recipes! I really like it.'),
+        U('Ich kann dir gern zeigen, wie man Nshima kocht.', ['Ich kann dich gern zeigen, wie man Nshima kocht.', 'zeigen + person in the dative: dir.']),
+        P('Sehr gern! Dann lade ich dich nächste Woche zum Kochen ein.', 'Gladly! Then I\'ll invite you to cook next week.'),
+        U('Danke für die Einladung, ich komme gern!', ['Danke für die Einladung, ich gehe gern zu.', 'To accept an invitation: Ich komme gern.'])
+      ] }
+  },
+  {
+    id: 'a2u6', title: 'Im Kaufhaus', sub: 'Shopping for clothes, adjective endings',
+    gram: { t: 'Adjective endings after der / die / das', h: `
+<p>After <b>der, die, das</b> (and dieser, welcher) an adjective ends in <b>-e</b> or <b>-en</b>.</p>
+<table><tr><th></th><th>masc.</th><th>fem.</th><th>neut.</th><th>plural</th></tr>
+<tr><td>Nom.</td><td>der rot<b>e</b> Pullover</td><td>die rot<b>e</b> Jacke</td><td>das rot<b>e</b> Hemd</td><td>die rot<b>en</b> Schuhe</td></tr>
+<tr><td>Akk.</td><td>den rot<b>en</b> Pullover</td><td>die rot<b>e</b> Jacke</td><td>das rot<b>e</b> Hemd</td><td>die rot<b>en</b> Schuhe</td></tr>
+<tr><td>Dat.</td><td>dem rot<b>en</b> Pullover</td><td>der rot<b>en</b> Jacke</td><td>dem rot<b>en</b> Hemd</td><td>den rot<b>en</b> Schuhen</td></tr></table>
+<p><b>Easy rule:</b> -e only in the 5 “shaded” spots (Nom. all singular + Akk. fem./neut.). Everything else is <b>-en</b>.</p>
+<p class="ex">Ich nehme <b>den</b> schwarz<b>en</b> Mantel. · Wie viel kostet <b>die</b> blau<b>e</b> Hose?</p>
+<p>Shopping phrases: Kann ich das umtauschen? (exchange) · Haben Sie das eine Nummer größer? · Ich hätte gern den Kassenbon (receipt).</p>` },
+    voc: [['das Kaufhaus', 'the department store'], ['anprobieren', 'to try on'], ['die Umkleidekabine', 'the changing room'], ['passen', 'to fit'], ['zu groß / zu klein', 'too big / too small'], ['umtauschen', 'to exchange'], ['der Kassenbon', 'the receipt'], ['das Sonderangebot', 'the special offer'], ['reduziert', 'reduced (in price)'], ['bar zahlen', 'to pay cash'], ['die Kasse', 'the till / checkout'], ['bequem', 'comfortable']],
+    ex: [
+      mc('Ich nehme den ___ Mantel.', ['schwarzen', 'schwarze', 'schwarzer', 'schwarzes']),
+      mc('Wie viel kostet die ___ Hose?', ['blaue', 'blauen', 'blauer', 'blaues'], 'G', 'Nominative feminine → -e.'),
+      mc('Die ___ Schuhe sind sehr bequem.', ['neuen', 'neue', 'neuer', 'neues'], 'G', 'Plural → -en.'),
+      gap('Das grün___ Hemd gefällt mir. (ending)', ['e'], 'das + Nominative → -e.'),
+      mc('Mit dem ___ Bus fahre ich zur Arbeit.', ['roten', 'rote', 'roter', 'rotes']),
+      ord('Kann ich die schwarze Jacke anprobieren?', 'Can I try on the black jacket?'),
+      tr('The shoes are too small.', ['Die Schuhe sind zu klein']),
+      lis('Alle Wintermäntel sind heute um dreißig Prozent reduziert.', ['Winter coats are 30% off today.', 'Coats cost 30 euros.', 'Only 30 coats are left.', 'Coats are 13% off.']),
+      rd('Umtausch nur mit Kassenbon innerhalb von 14 Tagen. Reduzierte Ware ist vom Umtausch ausgeschlossen.', 'Which items cannot be exchanged?', ['Reduced items', 'Items with a receipt', 'Items bought 10 days ago', 'Winter clothes'])
+    ],
+    dlg: { t: 'Exchanging a jumper', who: 'Verkäuferin', scene: 'You bought a jumper last week. It is too small. You go back to the shop.',
+      lines: [
+        P('Guten Tag, was kann ich für Sie tun?', 'Good day, what can I do for you?'),
+        U('Ich habe letzte Woche diesen Pullover gekauft. Leider ist er zu klein.', ['Ich habe letzte Woche diesen Pullover gekauft. Leider er ist zu klein.', 'After leider the verb comes next: Leider ist er …']),
+        P('Haben Sie den Kassenbon dabei?', 'Do you have the receipt with you?'),
+        U('Ja, hier ist der Kassenbon.', ['Ja, hier ist die Kassenbon.', 'der Kassenbon (masculine).']),
+        P('Möchten Sie das Geld zurück oder einen anderen Pullover?', 'Would you like your money back or a different jumper?'),
+        U('Ich hätte gern den grauen Pullover in Größe L.', ['Ich hätte gern den graue Pullover in Größe L.', 'Accusative masculine after den → grauen.']),
+        P('Hier, bitte. Probieren Sie ihn ruhig an.', 'Here you are. Feel free to try it on.'),
+        U('Danke, der passt jetzt perfekt.', ['Danke, der passt jetzt perfekter.', 'Just say: der passt perfekt.'])
+      ] }
+  },
+  {
+    id: 'a2u7', title: 'Die neue Wohnung', sub: 'Furniture, wo? / wohin?, two-way prepositions',
+    gram: { t: 'Two-way prepositions: Wo? or Wohin?', h: `
+<p><b>in, an, auf, unter, über, vor, hinter, neben, zwischen</b> take:</p>
+<p>• <b>Dative</b> for location – <b>Wo?</b> (no movement)<br>• <b>Accusative</b> for direction – <b>Wohin?</b> (movement to a place)</p>
+<table><tr><th>Wohin? (Akk.) – movement</th><th>Wo? (Dat.) – position</th></tr>
+<tr><td>Ich stelle die Lampe auf <b>den</b> Tisch.</td><td>Die Lampe steht auf <b>dem</b> Tisch.</td></tr>
+<tr><td>Ich lege das Buch in <b>das</b> (ins) Regal.</td><td>Das Buch liegt in <b>dem</b> (im) Regal.</td></tr>
+<tr><td>Ich hänge das Bild an <b>die</b> Wand.</td><td>Das Bild hängt an <b>der</b> Wand.</td></tr></table>
+<p><b>Verb pairs:</b> stellen → stehen (upright) · legen → liegen (flat) · hängen → hängen · setzen → sitzen.</p>
+<p>Short forms: in dem = <b>im</b>, in das = <b>ins</b>, an dem = <b>am</b>, an das = <b>ans</b>.</p>` },
+    voc: [['das Möbel / die Möbel', 'the piece of furniture / furniture'], ['der Tisch', 'the table'], ['der Stuhl', 'the chair'], ['das Bett', 'the bed'], ['der Schrank', 'the wardrobe / cupboard'], ['das Regal', 'the shelf'], ['die Lampe', 'the lamp'], ['die Wand', 'the wall'], ['stellen / stehen', 'to put (upright) / to stand'], ['legen / liegen', 'to lay / to lie'], ['hängen', 'to hang'], ['der Umzug', 'the move (house)']],
+    ex: [
+      mc('Ich stelle die Lampe auf ___ Tisch.', ['den', 'dem', 'der', 'das'], 'G', 'Movement (Wohin?) → accusative: den Tisch.'),
+      mc('Die Lampe steht auf ___ Tisch.', ['dem', 'den', 'der', 'das'], 'G', 'Position (Wo?) → dative: dem Tisch.'),
+      mc('Das Bild hängt an ___ Wand.', ['der', 'die', 'den', 'dem']),
+      mc('Ich lege das Handy ___ Bett.', ['aufs', 'auf dem', 'im', 'am'], 'G', 'Movement → auf das = aufs.'),
+      gap('Die Bücher ___ im Regal. (liegen/legen)', ['liegen'], 'Position → liegen.'),
+      ord('Wir stellen den Schrank neben das Fenster.', 'We are putting the wardrobe next to the window.'),
+      tr('The keys are on the table. (liegen)', ['Die Schlüssel liegen auf dem Tisch']),
+      lis('Kannst du den Stuhl bitte in die Küche stellen?', ['Put the chair in the kitchen.', 'The chair is in the kitchen.', 'Bring the table to the kitchen.', 'Sit on the chair in the kitchen.']),
+      rd('Liebe Mieterinnen und Mieter, bitte stellen Sie keine Möbel und keine Fahrräder in den Hausflur. Fahrräder gehören in den Fahrradkeller. Danke! Ihre Hausverwaltung', 'Where should bicycles go?', ['In the bicycle cellar', 'In the hallway', 'In the apartment', 'In front of the house'])
+    ],
+    dlg: { t: 'Moving day', who: 'Freund Tobias', scene: 'Your friend Tobias helps you move into your new flat.',
+      lines: [
+        P('So, wohin stellen wir das Sofa?', 'So, where shall we put the sofa?'),
+        U('Bitte stell es an die Wand, gegenüber dem Fenster.', ['Bitte stell es an der Wand.', 'Movement (wohin?) → accusative: an die Wand.']),
+        P('Okay. Und der Tisch?', 'Okay. And the table?'),
+        U('Der Tisch kommt in die Küche.', ['Der Tisch kommt in der Küche.', 'Direction → in die Küche.']),
+        P('Wo ist eigentlich die Kiste mit den Büchern?', 'Where is the box with the books, actually?'),
+        U('Sie steht schon im Schlafzimmer, neben dem Bett.', ['Sie steht schon ins Schlafzimmer, neben das Bett.', 'Position (wo?) → dative: im Schlafzimmer, neben dem Bett.']),
+        P('Perfekt. Dann machen wir jetzt Pause, oder?', 'Perfect. Then let\'s take a break now, shall we?'),
+        U('Gute Idee! Ich lade dich zum Essen ein.', ['Gute Idee! Ich lade dir zum Essen ein.', 'einladen + accusative: dich.'])
+      ] }
+  },
+  {
+    id: 'a2u8', title: 'Reisen & Verkehr', sub: 'Travel, transport, comparing',
+    gram: { t: 'Comparative & superlative', h: `
+<table><tr><th>Basic</th><th>Comparative (+er)</th><th>Superlative (am …sten)</th></tr>
+<tr><td>schnell</td><td>schnell<b>er</b></td><td>am schnell<b>sten</b></td></tr>
+<tr><td>billig</td><td>billig<b>er</b></td><td>am billig<b>sten</b></td></tr>
+<tr><td>alt</td><td><b>ä</b>lter</td><td>am <b>ä</b>ltesten</td></tr>
+<tr><td>groß</td><td>gr<b>ö</b>ßer</td><td>am gr<b>ö</b>ßten</td></tr>
+<tr><td>gut</td><td><b>besser</b></td><td>am <b>besten</b></td></tr>
+<tr><td>viel</td><td><b>mehr</b></td><td>am <b>meisten</b></td></tr>
+<tr><td>gern</td><td><b>lieber</b></td><td>am <b>liebsten</b></td></tr></table>
+<p class="ex">Der Zug ist schnell<b>er als</b> der Bus. · Der Bus ist <b>genauso</b> teuer <b>wie</b> die U-Bahn. · Das Flugzeug ist <b>am schnellsten</b>.</p>
+<p>Tip: the <b>Deutschlandticket</b> lets you use all local buses and trains in Germany for one monthly price.</p>` },
+    voc: [['die Reise', 'the trip'], ['der Zug', 'the train'], ['das Gleis', 'the platform / track'], ['die Verspätung', 'the delay'], ['umsteigen', 'to change (trains)'], ['die Abfahrt / die Ankunft', 'departure / arrival'], ['die Hin- und Rückfahrt', 'return trip'], ['einfach', 'single (ticket) / simple'], ['der Fahrplan', 'the timetable'], ['schneller als', 'faster than'], ['am billigsten', 'the cheapest'], ['besser', 'better']],
+    ex: [
+      mc('Der Zug ist ___ als der Bus.', ['schneller', 'schnell', 'am schnellsten', 'schnellste']),
+      mc('Berlin ist ___ als Lusaka.', ['größer', 'großer', 'mehr groß', 'am größten'], 'G', 'groß → größer (with umlaut).'),
+      mc('Mein Deutsch ist jetzt viel ___ als letztes Jahr.', ['besser', 'guter', 'gutter', 'am besten'], 'G'),
+      mc('Der Bus ist genauso teuer ___ die U-Bahn.', ['wie', 'als', 'dann', 'so']),
+      gap('Mit dem Fahrrad fahre ich am ___. (gern)', ['liebsten']),
+      ord('In Köln müssen Sie umsteigen.', 'You have to change trains in Cologne.'),
+      tr('The train is late.', ['Der Zug hat Verspätung', 'Der Zug ist spät', 'Der Zug kommt zu spät', 'Der Zug ist verspätet']),
+      lis('Der ICE nach München fährt heute von Gleis sieben ab.', ['Platform 7', 'Platform 17', 'Platform 70', 'Platform 11'], 'Which platform?'),
+      rd('Information: Wegen Bauarbeiten fahren zwischen Hannover und Göttingen keine Züge. Bitte nutzen Sie den Ersatzbus vor dem Bahnhof. Die Fahrt dauert etwa 30 Minuten länger.', 'What should passengers do?', ['Take the replacement bus', 'Wait for the next train', 'Take a taxi', 'Travel tomorrow'])
+    ],
+    dlg: { t: 'At the train ticket office', who: 'Bahnmitarbeiter', scene: 'You want to visit a Zambian friend in Hamburg and ask at the DB ticket office.',
+      lines: [
+        P('Guten Tag, wohin möchten Sie fahren?', 'Good day, where would you like to go?'),
+        U('Nach Hamburg, bitte. Was ist die billigste Verbindung?', ['Nach Hamburg, bitte. Was ist die billigerste Verbindung?', 'Superlative: die billigste Verbindung.']),
+        P('Der Regionalzug ist billiger als der ICE, aber er braucht zwei Stunden länger.', 'The regional train is cheaper than the ICE, but it takes two hours longer.'),
+        U('Das ist kein Problem. Ich habe ein Deutschlandticket.', ['Das ist nicht Problem.', 'Noun → kein: Das ist kein Problem.']),
+        P('Dann fahren Sie um 8:12 Uhr von Gleis 4. In Bremen müssen Sie umsteigen.', 'Then you leave at 8:12 from platform 4. You have to change in Bremen.'),
+        U('Wie viel Zeit habe ich in Bremen zum Umsteigen?', ['Wie viel Zeit ich habe in Bremen zum Umsteigen?', 'After the question word: verb, then subject.']),
+        P('Zwölf Minuten. Das reicht normalerweise. Gute Reise!', 'Twelve minutes. That is usually enough. Have a good trip!')
+      ] }
+  }
+);
+})(C.mc, C.gap, C.tr, C.ord, C.lis, C.rd, C.P, C.U, C.F);
+
+/* ZGA Deutsch – course content, part 4: extra B1 and B2 units. First option = correct. */
+(function (mc, gap, tr, ord, lis, rd, P, U, F) {
+var lv = function (id) { return COURSE.levels.filter(function (l) { return l.id === id; })[0]; };
+
+/* ============================ B1 extra ============================ */
+lv('B1').units.push(
+  {
+    id: 'b1u5', title: 'Bank & Verträge', sub: 'Money, contracts, verbs with prepositions',
+    gram: { t: 'Reflexive verbs & verbs with prepositions', h: `
+<p><b>Reflexive verbs</b> use a pronoun that refers back to the subject:</p>
+<table><tr><th>ich</th><th>du</th><th>er/sie/es</th><th>wir</th><th>ihr</th><th>sie/Sie</th></tr>
+<tr><td>mich</td><td>dich</td><td><b>sich</b></td><td>uns</td><td>euch</td><td><b>sich</b></td></tr></table>
+<p class="ex">Ich melde <b>mich</b> an. · Er informiert <b>sich</b> über Konten. · Wir kümmern <b>uns</b> darum.</p>
+<p><b>Verbs with fixed prepositions</b> – learn them as a unit:</p>
+<p>warten <b>auf</b> + Akk. · sich interessieren <b>für</b> + Akk. · sich kümmern <b>um</b> + Akk. · sich beschweren <b>über</b> + Akk. · Angst haben <b>vor</b> + Dat. · teilnehmen <b>an</b> + Dat.</p>
+<p><b>da- / wo-:</b> for things, replace preposition + noun with <b>da(r)-</b> or ask with <b>wo(r)-</b>:</p>
+<p class="ex">Ich warte auf den Brief. → Ich warte <b>darauf</b>. · <b>Worauf</b> wartest du?<br>For people: Ich warte <b>auf ihn</b>. · <b>Auf wen</b> wartest du?</p>
+<p>In Germany you usually need a <b>Girokonto</b> (current account) for salary and rent. Many contracts (phone, gym) renew automatically – note the <b>Kündigungsfrist</b> (notice period)!</p>` },
+    voc: [['das Girokonto', 'the current account'], ['die Überweisung', 'the bank transfer'], ['überweisen', 'to transfer (money)'], ['die IBAN', 'the IBAN (account number)'], ['der Dauerauftrag', 'the standing order'], ['die Kündigungsfrist', 'the notice period'], ['der Vertrag', 'the contract'], ['die Laufzeit', 'the term (of a contract)'], ['sich kümmern um', 'to take care of'], ['warten auf', 'to wait for'], ['sich interessieren für', 'to be interested in'], ['die Gebühren', 'the fees / charges']],
+    ex: [
+      mc('Ich interessiere ___ für ein Girokonto.', ['mich', 'mir', 'sich', 'ich']),
+      mc('Er kümmert ___ um die Überweisung.', ['sich', 'ihn', 'ihm', 'er'], 'G', 'er → sich.'),
+      mc('Ich warte schon lange ___ die neue Bankkarte.', ['auf', 'für', 'an', 'nach'], 'G', 'warten auf.'),
+      mc('Wartest du auf den Brief? – Ja, ich warte ___.', ['darauf', 'auf ihn', 'worauf', 'dafür'], 'G', 'Thing → da(r)- + preposition.'),
+      gap('___ interessierst du dich? – Für Fußball. (question word)', ['Wofür'], 'Thing → wo- + für.'),
+      ord('Ich möchte mich über die Gebühren informieren.', 'I would like to find out about the fees.'),
+      tr('I am waiting for the bus.', ['Ich warte auf den Bus']),
+      lis('Der Vertrag hat eine Laufzeit von 24 Monaten und verlängert sich automatisch.', ['It lasts 24 months and renews automatically.', 'It lasts 12 months and then ends.', 'You can cancel it every month.', 'It costs 24 euros a month.']),
+      rd('Kontomodell „Basis“: 0 € Kontoführung bei einem monatlichen Geldeingang ab 700 €. Sonst 4,90 € pro Monat. Kostenlose Girocard. Überweisungen online kostenlos.', 'When is the account free?', ['If at least €700 comes in each month', 'Always', 'Only online', 'For the first year'])
+    ],
+    dlg: { t: 'Opening a bank account', who: 'Bankberater Herr Vogel', scene: 'You open your first German bank account so your employer can pay your salary.',
+      lines: [
+        P('Guten Tag. Wie kann ich Ihnen helfen?', 'Good day. How can I help you?'),
+        U('Guten Tag. Ich interessiere mich für ein Girokonto, weil ich bald mein erstes Gehalt bekomme.', ['Guten Tag. Ich interessiere für ein Girokonto.', 'sich interessieren is reflexive: Ich interessiere mich für …']),
+        P('Gern. Haben Sie Ihren Pass und die Meldebescheinigung dabei?', 'Sure. Do you have your passport and registration certificate with you?'),
+        U('Ja, darum habe ich mich schon gekümmert. Hier sind sie.', ['Ja, darüber habe ich schon gekümmert.', 'sich kümmern um → darum habe ich mich gekümmert.']),
+        P('Sehr gut. Das Konto ist kostenlos, wenn monatlich mindestens 700 Euro eingehen.', 'Very good. The account is free if at least 700 euros come in every month.'),
+        U('Das passt. Wie lange muss ich auf die Bankkarte warten?', ['Das passt. Wie lange muss ich für die Bankkarte warten?', 'warten auf, not für.']),
+        P('Etwa eine Woche. Die PIN kommt mit separater Post.', 'About a week. The PIN comes in a separate letter.'),
+        U('Kann ich mich auch für Online-Banking anmelden?', ['Kann ich auch für Online-Banking anmelden mich?', 'Reflexive pronoun after the subject: Kann ich mich … anmelden?'])
+      ] }
+  },
+  {
+    id: 'b1u6', title: 'Weiterbildung', sub: 'Career plans, um … zu, damit, future',
+    gram: { t: 'Purpose: um … zu / damit + Futur I', h: `
+<p>To say <b>why / for what purpose</b>:</p>
+<p>• <b>um … zu</b> + infinitive – when the subject is the <b>same</b>:</p>
+<p class="ex">Ich lerne Deutsch, <b>um</b> in Deutschland <b>zu</b> arbeiten.</p>
+<p>• <b>damit</b> + verb at the end – when the subjects are <b>different</b> (also possible with the same subject):</p>
+<p class="ex">Ich spreche langsam, <b>damit</b> die Patienten mich verstehen.</p>
+<p><b>Futur I</b> = werden + infinitive at the end. Used for plans, promises and predictions (often the present tense + time word is enough):</p>
+<p class="ex">Ich <b>werde</b> nächstes Jahr die B2-Prüfung <b>machen</b>. · Es <b>wird</b> bestimmt klappen.</p>
+<table><tr><th>ich werde</th><th>du wirst</th><th>er/sie wird</th><th>wir werden</th><th>ihr werdet</th><th>sie/Sie werden</th></tr></table>
+<p>In Germany many qualifications must be officially recognised (<b>Anerkennung</b>). An <b>Anpassungsqualifizierung</b> (adaptation course) or <b>Kenntnisprüfung</b> can close the gaps.</p>` },
+    voc: [['die Weiterbildung', 'further training'], ['die Fortbildung', 'professional development course'], ['die Prüfung', 'the exam'], ['bestehen', 'to pass (an exam)'], ['durchfallen', 'to fail (an exam)'], ['das Ziel', 'the goal'], ['sich vorbereiten auf', 'to prepare for'], ['die Kenntnisprüfung', 'knowledge test (for recognition)'], ['die Anpassungsqualifizierung', 'adaptation course'], ['die Fähigkeit', 'the skill / ability'], ['der Abschluss', 'the qualification / degree'], ['um … zu', 'in order to']],
+    ex: [
+      mc('Ich lerne jeden Tag, ___ die Prüfung zu bestehen.', ['um', 'damit', 'weil', 'dass']),
+      mc('Ich spreche langsam, ___ die Patienten mich verstehen.', ['damit', 'um', 'zu', 'denn'], 'G', 'Different subjects → damit.'),
+      mc('Nächstes Jahr ___ ich die B2-Prüfung machen.', ['werde', 'wird', 'würde', 'wurde']),
+      gap('Er macht eine Fortbildung, um mehr ___ verdienen.', ['zu']),
+      mc('Which sentence is correct?', ['Sie spart Geld, um ein Auto zu kaufen.', 'Sie spart Geld, um ein Auto kaufen zu.', 'Sie spart Geld, damit ein Auto zu kaufen.', 'Sie spart Geld, um zu ein Auto kaufen.']),
+      ord('Ich werde mich gut auf die Prüfung vorbereiten.', 'I will prepare well for the exam.'),
+      tr('I am learning German in order to work in Germany.', ['Ich lerne Deutsch um in Deutschland zu arbeiten']),
+      lis('Die Anpassungsqualifizierung dauert sechs Monate und endet mit einer Prüfung.', ['Six months, ending with an exam', 'Six weeks, no exam', 'Six months, no exam', 'One year with two exams']),
+      rd('Lungowe ist Krankenschwester aus Ndola. Ihr Abschluss wurde in Deutschland teilweise anerkannt. Um die volle Anerkennung zu bekommen, besucht sie jetzt eine Anpassungsqualifizierung. Danach wird sie als Pflegefachfrau arbeiten können.', 'Why is Lungowe taking the course?', ['To get full recognition of her qualification', 'To learn English', 'Because she failed an exam', 'To become a doctor'])
+    ],
+    dlg: { t: 'Career advice session', who: 'Beraterin Frau Wendt', scene: 'You speak to an adviser at an IQ recognition centre (Anerkennungsberatung).',
+      lines: [
+        P('Was ist Ihr berufliches Ziel in Deutschland?', 'What is your professional goal in Germany?'),
+        U('Ich möchte als Elektronikerin arbeiten. Um das zu schaffen, brauche ich die Anerkennung meines Abschlusses.', ['Ich möchte als Elektronikerin arbeiten. Um das schaffen zu, brauche ich die Anerkennung.', 'um … zu + infinitive: um das zu schaffen.']),
+        P('Ihr Abschluss wird wahrscheinlich teilweise anerkannt. Dann brauchen Sie eine Anpassungsqualifizierung.', 'Your qualification will probably be partly recognised. Then you\'ll need an adaptation course.'),
+        U('Wie lange wird die Qualifizierung dauern?', ['Wie lange wird die Qualifizierung dauert?', 'werden + infinitive at the end: wird … dauern.']),
+        P('Ungefähr sechs bis neun Monate. Es gibt auch finanzielle Unterstützung.', 'About six to nine months. There is also financial support.'),
+        U('Ich frage danach, damit ich meine Finanzen besser planen kann.', ['Ich frage danach, damit ich kann meine Finanzen besser planen.', 'After damit the verb goes to the end: … planen kann.']),
+        P('Sehr vernünftig. Ich schicke Ihnen alle Informationen per E-Mail.', 'Very sensible. I\'ll send you all the information by email.')
+      ] }
+  },
+  {
+    id: 'b1u7', title: 'Im Pflegealltag', sub: 'Care work, polite indirect questions',
+    gram: { t: 'Indirect questions (ob / W-word)', h: `
+<p>Indirect questions are more polite. The verb goes to the <b>end</b>.</p>
+<p>• W-question → keep the question word:</p>
+<p class="ex">Wo ist die Station? → Können Sie mir sagen, <b>wo</b> die Station <b>ist</b>?</p>
+<p>• Yes/no question → use <b>ob</b> (whether):</p>
+<p class="ex">Haben Sie Schmerzen? → Ich möchte wissen, <b>ob</b> Sie Schmerzen <b>haben</b>.</p>
+<p>Useful starters: Können Sie mir sagen, … · Wissen Sie, … · Ich weiß nicht, … · Darf ich fragen, …</p>
+<p><b>Care vocabulary tip:</b> patients are addressed with <b>Sie</b> and their surname (Frau Becker, Herr Wolf). The shift handover is called <b>Übergabe</b>; everything is recorded in the <b>Dokumentation</b>.</p>` },
+    voc: [['der Patient / die Patientin', 'the patient'], ['der Bewohner / die Bewohnerin', 'the resident (care home)'], ['die Übergabe', 'the shift handover'], ['die Dokumentation', 'the (care) records'], ['der Blutdruck', 'the blood pressure'], ['die Medikamente', 'the medication'], ['verabreichen', 'to administer'], ['die Körperpflege', 'personal hygiene care'], ['mobilisieren', 'to mobilise (help move)'], ['die Klingel', 'the call bell'], ['der Notfall', 'the emergency'], ['ob', 'whether / if']],
+    ex: [
+      mc('Können Sie mir sagen, wo das Zimmer 5 ___?', ['ist', 'sein', 'liegt ist', 'bin']),
+      mc('Ich möchte wissen, ___ Sie heute Schmerzen haben.', ['ob', 'wenn', 'dass', 'was'], 'G', 'Yes/no question → ob.'),
+      mc('Wissen Sie, wann der Arzt ___?', ['kommt', 'kommt er', 'er kommt', 'komme']),
+      gap('Darf ich fragen, ___ Sie schon gefrühstückt haben? (whether)', ['ob']),
+      mc('Indirect form of „Wie heißt das Medikament?“', ['Wissen Sie, wie das Medikament heißt?', 'Wissen Sie, wie heißt das Medikament?', 'Wissen Sie, ob das Medikament heißt?', 'Wissen Sie, das Medikament wie heißt?']),
+      ord('Können Sie mir sagen, wann die Übergabe beginnt?', 'Can you tell me when the handover begins?'),
+      tr('I don\'t know if the patient has eaten.', ['Ich weiß nicht ob der Patient gegessen hat', 'Ich weiß nicht ob die Patientin gegessen hat']),
+      lis('Bei Frau Becker bitte zweimal täglich den Blutdruck messen und alles dokumentieren.', ['Measure blood pressure twice daily and record it', 'Give medication twice daily', 'Measure temperature once a day', 'Call the doctor twice']),
+      rd('Übergabe Frühdienst: Herr Wolf, Zi. 12, hatte in der Nacht Fieber (38,4 °C). Der Arzt wurde informiert. Bitte um 10 Uhr erneut Temperatur messen. Frau Kaya, Zi. 14, möchte heute mobilisiert werden.', 'What must be done at 10 o\'clock?', ['Take Mr Wolf\'s temperature again', 'Mobilise Mrs Kaya', 'Call the doctor', 'Give Mr Wolf breakfast'])
+    ],
+    dlg: { t: 'Morning round in the care home', who: 'Frau Becker (Bewohnerin)', scene: 'Early shift in a care home. You visit Frau Becker, an 84-year-old resident.',
+      lines: [
+        U('Guten Morgen, Frau Becker! Darf ich fragen, wie Sie geschlafen haben?', ['Guten Morgen, Frau Becker! Darf ich fragen, wie haben Sie geschlafen?', 'Indirect question: verb to the end – wie Sie geschlafen haben.']),
+        P('Ach, nicht so gut. Mein Rücken tut wieder weh.', 'Oh, not so well. My back hurts again.'),
+        U('Das tut mir leid. Ich frage den Arzt, ob Sie ein Schmerzmittel bekommen können.', ['Das tut mir leid. Ich frage den Arzt, wenn Sie ein Schmerzmittel bekommen können.', 'For “whether”, use ob, not wenn.']),
+        P('Das ist nett. Wissen Sie, wann meine Tochter heute kommt?', 'That\'s kind. Do you know when my daughter is coming today?'),
+        U('Ich weiß nicht genau, wann sie kommt, aber ich schaue in der Dokumentation nach.', ['Ich weiß nicht genau, wann kommt sie.', 'Verb at the end: wann sie kommt.']),
+        P('Danke, Schwester. Sie sind immer so geduldig mit mir.', 'Thank you, nurse. You are always so patient with me.'),
+        U('Sehr gern. Wenn Sie etwas brauchen, drücken Sie einfach die Klingel.', ['Sehr gern. Wenn Sie brauchen etwas, drücken Sie die Klingel.', 'After wenn the verb goes to the end: Wenn Sie etwas brauchen …'])
+      ] }
+  },
+  {
+    id: 'b1u8', title: 'Ehrenamt & Verein', sub: 'Volunteering, sequence of events, Plusquamperfekt',
+    gram: { t: 'nachdem, bevor, während + Plusquamperfekt', h: `
+<p><b>Plusquamperfekt</b> = the past before the past: <b>hatte / war</b> + Partizip II.</p>
+<p class="ex">Ich <b>hatte</b> schon <b>gegessen</b>, als er anrief. · Sie <b>war</b> schon <b>gegangen</b>.</p>
+<p><b>Time connectors</b> (verb at the end):</p>
+<table><tr><th>Connector</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>nachdem</td><td>after</td><td><b>Nachdem</b> ich angekommen <b>war</b>, suchte ich eine Wohnung.</td></tr>
+<tr><td>bevor</td><td>before</td><td><b>Bevor</b> ich nach Deutschland kam, lernte ich A1.</td></tr>
+<tr><td>während</td><td>while</td><td><b>Während</b> ich arbeite, hört mein Sohn Musik.</td></tr>
+<tr><td>seitdem</td><td>since</td><td><b>Seitdem</b> ich im Verein bin, habe ich mehr Freunde.</td></tr></table>
+<p><b>Tense rule for nachdem:</b> Plusquamperfekt in the nachdem-clause + Präteritum/Perfekt in the main clause; Perfekt + Präsens for now.</p>
+<p>About 29 million people in Germany volunteer (<b>Ehrenamt</b>) – in sports clubs, churches, the fire brigade or helping newcomers.</p>` },
+    voc: [['das Ehrenamt', 'volunteer work'], ['ehrenamtlich', 'voluntary / unpaid'], ['der Verein', 'the association / club'], ['das Mitglied', 'the member'], ['der Mitgliedsbeitrag', 'the membership fee'], ['die Gemeinde', 'the community / congregation'], ['sich engagieren', 'to get involved'], ['unterstützen', 'to support'], ['die Feuerwehr', 'the fire brigade'], ['nachdem', 'after (doing)'], ['bevor', 'before'], ['während', 'while']],
+    ex: [
+      mc('Nachdem ich angekommen ___, suchte ich eine Wohnung.', ['war', 'bin', 'hatte', 'habe']),
+      mc('Nachdem sie gegessen ___, ging sie spazieren.', ['hatte', 'war', 'hat', 'ist'], 'G', 'essen → haben → Plusquamperfekt hatte.'),
+      mc('___ ich nach Deutschland kam, habe ich A1 gelernt.', ['Bevor', 'Nachdem', 'Während', 'Seit'], 'G', 'Learning came first → bevor.'),
+      mc('___ ich arbeite, ist mein Sohn im Kindergarten.', ['Während', 'Bevor', 'Nachdem', 'Als ob']),
+      gap('Seitdem ich im Verein ___, habe ich viele Freunde. (sein)', ['bin']),
+      ord('Bevor ich zur Arbeit gehe, trinke ich einen Kaffee.', 'Before I go to work I drink a coffee.'),
+      tr('After I had finished the course, I found a job.', ['Nachdem ich den Kurs beendet hatte fand ich eine Stelle', 'Nachdem ich den Kurs beendet hatte habe ich eine Stelle gefunden', 'Nachdem ich den Kurs abgeschlossen hatte fand ich eine Arbeit', 'Nachdem ich den Kurs beendet hatte fand ich einen Job']),
+      lis('Nachdem wir das Fest organisiert hatten, waren alle sehr müde, aber glücklich.', ['Everyone was tired but happy after organising the party.', 'The party was cancelled.', 'They were tired before the party.', 'Nobody helped with the party.']),
+      rd('Mwape engagiert sich seit zwei Jahren ehrenamtlich bei einem Integrationsprojekt. Nachdem sie selbst als Neuankömmling viel Hilfe bekommen hatte, wollte sie etwas zurückgeben. Heute begleitet sie neue Zugewanderte zu Behörden und übersetzt für sie.', 'Why did Mwape start volunteering?', ['She had received help herself and wanted to give back.', 'She needed money.', 'Her employer asked her to.', 'She wanted to learn German.'])
+    ],
+    dlg: { t: 'Joining a community project', who: 'Herr Lange (Projektleiter)', scene: 'You want to volunteer with a project that helps newcomers in your town.',
+      lines: [
+        P('Schön, dass Sie da sind! Warum möchten Sie sich bei uns engagieren?', 'Nice that you\'re here! Why would you like to get involved with us?'),
+        U('Nachdem ich selbst viel Unterstützung bekommen hatte, wollte ich anderen helfen.', ['Nachdem ich selbst viel Unterstützung bekommen habe, wollte ich anderen helfen.', 'With a past main clause, nachdem takes the Plusquamperfekt: bekommen hatte.']),
+        P('Das ist eine tolle Motivation. Welche Sprachen sprechen Sie?', 'That\'s great motivation. Which languages do you speak?'),
+        U('Englisch, Bemba und Nyanja. Bevor ich nach Deutschland kam, habe ich auch als Dolmetscherin gearbeitet.', ['Englisch, Bemba und Nyanja. Bevor ich kam nach Deutschland, habe ich als Dolmetscherin gearbeitet.', 'After bevor the verb goes to the end: Bevor ich nach Deutschland kam …']),
+        P('Perfekt! Wir brauchen dringend Leute, die Neuankömmlinge zu Ämtern begleiten.', 'Perfect! We urgently need people to accompany newcomers to offices.'),
+        U('Das mache ich gern. Während der Woche habe ich allerdings nur abends Zeit.', ['Das mache ich gern. Während die Woche habe ich nur abends Zeit.', 'während + genitive: während der Woche.']),
+        P('Kein Problem, wir finden eine Lösung. Herzlich willkommen im Team!', 'No problem, we\'ll find a solution. Welcome to the team!')
+      ] }
+  }
+);
+
+/* ============================ B2 extra ============================ */
+lv('B2').units.push(
+  {
+    id: 'b2u5', title: 'Arbeitsrecht', sub: 'Contracts & rights, participles as adjectives',
+    gram: { t: 'Participles as adjectives', h: `
+<p>Participles can be used like adjectives (with normal adjective endings) to make compact, formal sentences.</p>
+<table><tr><th>Type</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><b>Partizip I</b> (infinitive + d)</td><td>active, happening now</td><td>die steig<b>end</b>en Kosten (the rising costs) · ein schlafend<b>es</b> Kind</td></tr>
+<tr><td><b>Partizip II</b></td><td>passive / completed</td><td>der unterschrieb<b>en</b>e Vertrag (the signed contract) · die gekündigt<b>e</b> Stelle</td></tr></table>
+<p><b>Extended attribute</b> – the information sits between article and noun:</p>
+<p class="ex">der Vertrag, <i>den ich gestern unterschrieben habe</i> → <b>der</b> gestern von mir unterschriebene <b>Vertrag</b><br>Mitarbeiter, <i>die in Teilzeit arbeiten</i> → <b>die</b> in Teilzeit arbeitenden <b>Mitarbeiter</b></p>
+<p><b>Your rights:</b> written contract, minimum wage, at least 20 days' paid holiday (5-day week), sick pay up to 6 weeks, protection against unfair dismissal after 6 months in larger companies.</p>` },
+    voc: [['das Arbeitsrecht', 'employment law'], ['der Mindestlohn', 'the minimum wage'], ['die Kündigung', 'the dismissal / notice'], ['fristlos', 'without notice'], ['der Kündigungsschutz', 'protection against dismissal'], ['befristet / unbefristet', 'fixed-term / permanent'], ['die Überstunden', 'overtime'], ['der Betriebsrat', 'the works council'], ['die Lohnfortzahlung', 'continued pay (when sick)'], ['die Gewerkschaft', 'the trade union'], ['tariflich', 'according to the collective agreement'], ['das Arbeitszeugnis', 'the employer\'s reference']],
+    ex: [
+      mc('Die ___ Kosten sind ein Problem für viele Familien.', ['steigenden', 'gestiegenden', 'steigende', 'steigen'], 'G', 'Partizip I + plural ending -en.'),
+      mc('Bitte schicken Sie uns den ___ Vertrag zurück.', ['unterschriebenen', 'unterschreibenden', 'unterschrieben', 'unterschriebene']),
+      mc('Meaning of „die in Teilzeit arbeitenden Mitarbeiter“:', ['employees who work part-time', 'employees who worked part-time before', 'part-time jobs', 'employees looking for part-time work'], 'R'),
+      mc('„der Antrag, der abgelehnt wurde“ =', ['der abgelehnte Antrag', 'der ablehnende Antrag', 'der abgelehnten Antrag', 'der abgelehnt Antrag']),
+      gap('ein schlafend___ Kind (ending)', ['es'], 'ein + neuter nominative → -es.'),
+      ord('Der gestern unterschriebene Vertrag ist unbefristet.', 'The contract signed yesterday is permanent.'),
+      tr('the rising rents', ['die steigenden Mieten']),
+      lis('Bei Krankheit erhalten Arbeitnehmer bis zu sechs Wochen Lohnfortzahlung.', ['Sick employees keep their pay for up to six weeks.', 'Employees get six weeks of holiday.', 'Sick pay starts after six weeks.', 'The notice period is six weeks.']),
+      rd('§ 3 Probezeit: Die ersten sechs Monate gelten als Probezeit. Während der Probezeit kann das Arbeitsverhältnis von beiden Seiten mit einer Frist von zwei Wochen gekündigt werden.', 'What is the notice period during probation?', ['Two weeks, for both sides', 'Six months', 'Two weeks, only for the employer', 'There is none'])
+    ],
+    dlg: { t: 'Talking to the works council', who: 'Betriebsrätin Frau Yilmaz', scene: 'You have done many unpaid overtime hours. You ask the works council for advice.',
+      lines: [
+        P('Was kann ich für Sie tun?', 'What can I do for you?'),
+        U('Ich habe eine Frage zu den nicht bezahlten Überstunden der letzten Monate.', ['Ich habe eine Frage zu den nicht bezahlenden Überstunden.', 'Completed / passive meaning → Partizip II: nicht bezahlten.']),
+        P('Wie viele Überstunden sind es denn ungefähr?', 'About how many hours of overtime are we talking about?'),
+        U('Etwa vierzig. Die geleisteten Stunden habe ich alle dokumentiert.', ['Etwa vierzig. Die leistenden Stunden habe ich alle dokumentiert.', 'Hours that were worked → Partizip II: geleisteten.']),
+        P('Sehr gut. Laut Tarifvertrag müssen Überstunden entweder bezahlt oder durch Freizeit ausgeglichen werden.', 'Very good. According to the collective agreement, overtime must be either paid or compensated with time off.'),
+        U('Könnten Sie mich zu dem Gespräch mit der Personalabteilung begleiten?', ['Könnten Sie mich zu dem Gespräch mit der Personalabteilung begleitet?', 'Infinitive after könnten: begleiten.']),
+        P('Selbstverständlich. Dafür ist der Betriebsrat da.', 'Of course. That\'s what the works council is for.')
+      ] }
+  },
+  {
+    id: 'b2u6', title: 'Rückblick & Konflikte', sub: 'Regrets, criticism, past Konjunktiv II',
+    gram: { t: 'Konjunktiv II in the past', h: `
+<p>To talk about things that <b>didn't</b> happen (regrets, criticism, alternatives): <b>hätte / wäre</b> + Partizip II.</p>
+<p class="ex">Wenn ich das <b>gewusst hätte</b>, <b>wäre</b> ich früher <b>gekommen</b>.<br>(If I had known that, I would have come earlier.)</p>
+<p><b>With modal verbs</b> – double infinitive at the end:</p>
+<p class="ex">Du <b>hättest</b> mich anrufen <b>sollen</b>. (You should have called me.)<br>Ich <b>hätte</b> das nicht sagen <b>dürfen</b>. · Wir <b>hätten</b> es besser machen <b>können</b>.</p>
+<p><b>Wishes:</b> <b>Hätte</b> ich doch mehr gelernt! · <b>Wäre</b> ich nur früher losgefahren!</p>
+<p><b>Constructive criticism at work:</b> Es wäre besser gewesen, wenn … · Beim nächsten Mal könnten wir … · Ich hätte mir gewünscht, dass …</p>` },
+    voc: [['der Konflikt', 'the conflict'], ['das Missverständnis', 'the misunderstanding'], ['die Kritik', 'criticism'], ['sich entschuldigen', 'to apologise'], ['der Vorwurf', 'the reproach'], ['bereuen', 'to regret'], ['vermeiden', 'to avoid'], ['klären', 'to clear up / clarify'], ['die Lösung', 'the solution'], ['rechtzeitig', 'in good time'], ['Bescheid sagen', 'to let someone know'], ['sachlich', 'objective / matter-of-fact']],
+    ex: [
+      mc('Wenn ich das gewusst ___, wäre ich gekommen.', ['hätte', 'wäre', 'würde', 'habe']),
+      mc('Wenn der Zug pünktlich gewesen wäre, ___ ich nicht zu spät gekommen.', ['wäre', 'hätte', 'würde', 'war'], 'G', 'kommen → sein → wäre … gekommen.'),
+      mc('Du ___ mir Bescheid sagen sollen.', ['hättest', 'wärst', 'würdest', 'hast']),
+      mc('Correct order:', ['Wir hätten das früher klären müssen.', 'Wir hätten das früher müssen klären.', 'Wir hätten das früher klären gemusst.', 'Wir hätten müssen das früher klären.'], 'G', 'Double infinitive at the end: klären müssen.'),
+      gap('___ ich doch mehr Zeit gehabt! (wish)', ['Hätte']),
+      ord('Es wäre besser gewesen, wenn wir vorher gesprochen hätten.', 'It would have been better if we had talked beforehand.'),
+      tr('I should have called you.', ['Ich hätte dich anrufen sollen', 'Ich hätte Sie anrufen sollen']),
+      lis('Hätte ich die Mail rechtzeitig gelesen, wäre das Missverständnis nicht passiert.', ['The misunderstanding happened because the email was read too late.', 'There was no misunderstanding.', 'The email was never sent.', 'The email caused no problems.']),
+      rd('Rückmeldung zum Projekt: Insgesamt ist das Ergebnis gut. Allerdings hätten wir die Kundin früher über die Verzögerung informieren sollen. Beim nächsten Mal sollten wir einen festen Zeitplan vereinbaren.', 'What should they have done differently?', ['Informed the client about the delay earlier', 'Finished the project faster', 'Spent less money', 'Hired more staff'])
+    ],
+    dlg: { t: 'Clearing up a conflict with a colleague', who: 'Kollege Jan', scene: 'Your colleague Jan changed the shift plan without telling you. You talk calmly.',
+      lines: [
+        U('Jan, hast du kurz Zeit? Ich möchte etwas mit dir klären.', ['Jan, hast du kurz Zeit? Ich möchte etwas mit dich klären.', 'mit + dative: mit dir.']),
+        P('Klar, was ist los?', 'Sure, what\'s up?'),
+        U('Du hast den Dienstplan geändert. Ich hätte mir gewünscht, dass du mir vorher Bescheid sagst.', ['Du hast den Dienstplan geändert. Ich hätte mir gewünscht, dass du mir vorher Bescheid sagst hättest.', 'Keep the dass-clause simple: dass du mir Bescheid sagst.']),
+        P('Oh, das tut mir leid. Ich dachte, die Chefin hätte es dir gesagt.', 'Oh, I\'m sorry. I thought the boss had told you.'),
+        U('Nein, leider nicht. Wenn ich es gewusst hätte, hätte ich meinen Arzttermin verschoben.', ['Nein. Wenn ich es gewusst hätte, wäre ich meinen Arzttermin verschoben.', 'verschieben takes haben: hätte … verschoben.']),
+        P('Das verstehe ich. Was können wir jetzt machen?', 'I understand. What can we do now?'),
+        U('Vielleicht könnten wir die Schicht am Freitag tauschen. Beim nächsten Mal sprechen wir uns einfach vorher ab.', ['Vielleicht wir könnten die Schicht tauschen.', 'Verb in position 2: Vielleicht könnten wir …']),
+        P('Abgemacht. Danke, dass du es so offen angesprochen hast.', 'Deal. Thanks for raising it so openly.')
+      ] }
+  },
+  {
+    id: 'b2u7', title: 'Präsentieren im Beruf', sub: 'Meetings, presentations, noun-verb phrases',
+    gram: { t: 'Noun-verb combinations (Nomen-Verb-Verbindungen)', h: `
+<p>Formal and professional German often uses a noun + a “light” verb instead of a simple verb:</p>
+<table><tr><th>Noun-verb phrase</th><th>Simple verb</th><th>Meaning</th></tr>
+<tr><td>eine Entscheidung treffen</td><td>entscheiden</td><td>to make a decision</td></tr>
+<tr><td>einen Vorschlag machen</td><td>vorschlagen</td><td>to make a suggestion</td></tr>
+<tr><td>in Frage kommen</td><td>möglich sein</td><td>to be an option</td></tr>
+<tr><td>zur Verfügung stellen / stehen</td><td>geben / verfügbar sein</td><td>to provide / be available</td></tr>
+<tr><td>Kritik üben an</td><td>kritisieren</td><td>to criticise</td></tr>
+<tr><td>Rücksicht nehmen auf</td><td>berücksichtigen</td><td>to take into account</td></tr>
+<tr><td>in Kraft treten</td><td>gültig werden</td><td>to come into force</td></tr>
+<tr><td>zum Ausdruck bringen</td><td>ausdrücken</td><td>to express</td></tr></table>
+<p><b>Presentation phrases:</b> Ich möchte Ihnen heute … vorstellen. · Zunächst … dann … abschließend … · Wie Sie auf dieser Folie sehen, … · Gibt es dazu Fragen?</p>` },
+    voc: [['die Besprechung', 'the meeting'], ['die Tagesordnung', 'the agenda'], ['die Präsentation', 'the presentation'], ['die Folie', 'the slide'], ['eine Entscheidung treffen', 'to make a decision'], ['einen Vorschlag machen', 'to make a suggestion'], ['zur Verfügung stellen', 'to provide'], ['in Frage kommen', 'to be an option'], ['das Protokoll', 'the minutes'], ['abschließend', 'in conclusion'], ['die Kennzahl', 'the key figure / KPI'], ['der Zeitplan', 'the schedule']],
+    ex: [
+      mc('Wir müssen heute eine Entscheidung ___.', ['treffen', 'machen', 'geben', 'nehmen']),
+      mc('Darf ich einen Vorschlag ___?', ['machen', 'treffen', 'stellen', 'bringen']),
+      mc('Die Firma ___ allen Mitarbeitern einen Laptop zur Verfügung.', ['stellt', 'gibt', 'macht', 'nimmt']),
+      mc('Dieser Termin kommt leider nicht in ___.', ['Frage', 'Sicht', 'Kraft', 'Ordnung'], 'G'),
+      gap('Bitte nehmen Sie ___ auf die Kollegen im Nachtdienst. (consideration)', ['Rücksicht'], '', 'V'),
+      ord('Das neue Gesetz tritt im Januar in Kraft.', 'The new law comes into force in January.'),
+      tr('Are there any questions?', ['Gibt es Fragen', 'Gibt es dazu Fragen', 'Haben Sie Fragen', 'Haben Sie noch Fragen']),
+      lis('Wie Sie auf dieser Folie sehen, ist die Zahl der Patienten um zehn Prozent gestiegen.', ['Patient numbers rose by 10%.', 'Patient numbers fell by 10%.', 'There are ten new nurses.', 'The slide shows ten patients.']),
+      rd('Protokoll der Teambesprechung vom 3. März. TOP 1: Urlaubsplanung – Anträge bis 31. März einreichen. TOP 2: Neue Dokumentationssoftware – Schulung am 15. April, Teilnahme verpflichtend.', 'What is compulsory?', ['The software training on 15 April', 'Taking holiday in March', 'Writing the minutes', 'The next meeting'])
+    ],
+    dlg: { t: 'Presenting in a team meeting', who: 'Stationsleiter Herr Berg', scene: 'You present an idea to improve the shift handover on your ward.',
+      lines: [
+        P('Sie haben das Wort. Was möchten Sie uns vorstellen?', 'You have the floor. What would you like to present?'),
+        U('Ich möchte Ihnen heute einen Vorschlag zur Verbesserung der Übergabe machen.', ['Ich möchte Ihnen heute einen Vorschlag zur Verbesserung der Übergabe treffen.', 'einen Vorschlag machen (not treffen).']),
+        P('Gern. Wo sehen Sie das Problem?', 'Sure. Where do you see the problem?'),
+        U('Wie Sie auf dieser Folie sehen, dauert die Übergabe oft länger als 40 Minuten.', ['Wie Sie sehen auf dieser Folie, dauert die Übergabe oft länger.', 'Verb at the end of the wie-clause: Wie Sie auf dieser Folie sehen …']),
+        P('Und was schlagen Sie vor?', 'And what do you suggest?'),
+        U('Ein kurzes schriftliches Formular, das jede Pflegekraft vor der Übergabe ausfüllt. Das würde Zeit sparen und Fehler vermeiden.', ['Ein kurzes Formular, das jede Pflegekraft füllt vor der Übergabe aus.', 'Relative clause: verb to the end – … vor der Übergabe ausfüllt.']),
+        P('Interessant. Kommt das für alle in Frage?', 'Interesting. Is that an option for everyone?'),
+        U('Ich denke schon. Abschließend würde ich vorschlagen, es einen Monat zu testen, bevor wir eine Entscheidung treffen.', ['Abschließend würde ich vorschlagen, es einen Monat testen, bevor wir eine Entscheidung machen.', 'zu-infinitive: zu testen; and eine Entscheidung treffen.']),
+        P('Gute Idee. Dann testen wir das ab nächster Woche.', 'Good idea. Then we\'ll test it from next week.')
+      ] }
+  },
+  {
+    id: 'b2u8', title: 'Zukunft & Vermutungen', sub: 'Society, future, expressing assumptions',
+    gram: { t: 'Expressing assumptions', h: `
+<p>German has several ways to say <b>how sure</b> you are:</p>
+<table><tr><th>Certainty</th><th>Present</th><th>Past</th></tr>
+<tr><td>very sure</td><td>Er <b>muss</b> krank sein.</td><td>Er <b>muss</b> krank gewesen sein.</td></tr>
+<tr><td>quite sure</td><td>Er <b>wird</b> (wohl) krank sein.</td><td>Er <b>wird</b> krank gewesen sein. (Futur II)</td></tr>
+<tr><td>probably</td><td>Er <b>dürfte</b> krank sein.</td><td>Er <b>dürfte</b> krank gewesen sein.</td></tr>
+<tr><td>possibly</td><td>Er <b>kann / könnte</b> krank sein.</td><td>Er <b>könnte</b> krank gewesen sein.</td></tr></table>
+<p>Adverbs: <b>bestimmt, sicher</b> (certain) · <b>wahrscheinlich, vermutlich, wohl</b> (probable) · <b>vielleicht, möglicherweise</b> (possible).</p>
+<p class="ex">Bis 2035 <b>dürften</b> in Deutschland deutlich mehr Pflegekräfte fehlen. · Die Kollegin <b>wird</b> den Bus <b>verpasst haben</b>.</p>` },
+    voc: [['die Prognose', 'the forecast'], ['vermutlich', 'presumably'], ['wahrscheinlich', 'probably'], ['möglicherweise', 'possibly'], ['der Klimawandel', 'climate change'], ['die Digitalisierung', 'digitalisation'], ['die Rente', 'the pension'], ['der demografische Wandel', 'demographic change'], ['die Entwicklung', 'the development'], ['zunehmen / abnehmen', 'to increase / decrease'], ['die Herausforderung', 'the challenge'], ['nachhaltig', 'sustainable']],
+    ex: [
+      mc('Er ist nicht gekommen. Er ___ krank sein. (very sure)', ['muss', 'könnte', 'dürfte', 'soll']),
+      mc('Sie ist noch nicht da. Sie wird den Bus verpasst ___.', ['haben', 'sein', 'hat', 'hatte'], 'G', 'Futur II: wird … verpasst haben.'),
+      mc('Which sentence expresses the LOWEST certainty?', ['Er könnte im Urlaub sein.', 'Er muss im Urlaub sein.', 'Er wird im Urlaub sein.', 'Er ist bestimmt im Urlaub.'], 'R'),
+      mc('Bis 2035 ___ deutlich mehr Fachkräfte fehlen. (probably)', ['dürften', 'durften', 'dürfen gewesen', 'werden gewesen']),
+      gap('Das Paket ist nicht da. Der Bote ___ es wohl vergessen haben. (Futur II)', ['wird']),
+      ord('Die Kosten dürften im nächsten Jahr weiter steigen.', 'Costs will probably keep rising next year.'),
+      tr('She must have been tired.', ['Sie muss müde gewesen sein']),
+      lis('Experten vermuten, dass die Digitalisierung viele Berufe stark verändern wird.', ['Digitalisation will probably change many jobs.', 'Digitalisation will end all jobs.', 'Experts are certain nothing will change.', 'Many jobs will be created in agriculture.']),
+      rd('Nach aktuellen Prognosen wird die Bevölkerung in Deutschland älter. Gleichzeitig dürfte die Zahl der Erwerbstätigen abnehmen. Ohne Zuwanderung könnte das Rentensystem in Zukunft vor großen Herausforderungen stehen.', 'What does the text say about the number of working people?', ['It will probably decrease.', 'It will certainly increase.', 'It will stay the same.', 'It is not mentioned.'])
+    ],
+    dlg: { t: 'Talking about the future', who: 'Nachbar Herr Krüger', scene: 'Your retired neighbour talks about the future of Germany over a coffee.',
+      lines: [
+        P('Was glauben Sie, wie wird Deutschland in zwanzig Jahren aussehen?', 'What do you think Germany will look like in twenty years?'),
+        U('Ich vermute, dass die Gesellschaft noch vielfältiger sein wird als heute.', ['Ich vermute, dass die Gesellschaft wird noch vielfältiger sein.', 'After dass: verb group at the end – … sein wird.']),
+        P('Und die vielen Rentner? Wer soll das alles bezahlen?', 'And all the pensioners? Who is going to pay for all that?'),
+        U('Das dürfte tatsächlich eine große Herausforderung werden. Deshalb braucht das Land Fachkräfte aus dem Ausland.', ['Das dürfte tatsächlich eine große Herausforderung geworden.', 'dürfte + infinitive: … werden.']),
+        P('Ihr Kollege aus Kenia war heute nicht im Bus. Wissen Sie, warum?', 'Your colleague from Kenya wasn\'t on the bus today. Do you know why?'),
+        U('Er wird wohl Frühschicht gehabt haben. Dann fährt er immer um fünf.', ['Er wird wohl Frühschicht gehabt sein.', 'haben-verb in Futur II: wird … gehabt haben.']),
+        P('Ach so! Sie kennen sich ja schon richtig gut aus hier.', 'Oh I see! You really know your way around here already.'),
+        U('Danke! Je länger ich hier lebe, desto mehr fühle ich mich zu Hause.', ['Danke! Je länger ich lebe hier, desto mehr ich fühle mich zu Hause.', 'je-clause: verb at the end; desto + comparative + verb.'])
+      ] }
+  }
+);
+})(C.mc, C.gap, C.tr, C.ord, C.lis, C.rd, C.P, C.U, C.F);
+
 </script>
 <script>
 window.ZGA_PWA=true;
@@ -947,7 +1496,7 @@ function itemFromKey(k) {
 }
 function vocItem(U, i, type) {
   const w = U.voc[i];
-  const pool = shuffle(LV.flatMap(l => l.units.flatMap(x => x.voc.map(v => v[1]))).filter(x => x !== w[1])).slice(0, 3);
+  const pool = shuffle([...new Set(LV.flatMap(l => l.units.flatMap(x => x.voc.map(v => v[1]))))].filter(x => x !== w[1])).slice(0, 3);
   return type === 'vlis'
     ? { t: 'lis', say: w[0], o: [w[1]].concat(pool), q: 'What does this word mean?', s: 'L', key: U.id + '|v|' + i, unit: U.id }
     : { t: 'mc', q: '„' + w[0] + '“ means …', say: w[0], o: [w[1]].concat(pool), s: 'V', key: U.id + '|v|' + i, unit: U.id };
@@ -1401,7 +1950,7 @@ V.weak = { focus: true, render(uid) {
 /* ---------- Level test & report ---------- */
 V.test = { focus: true, render(lid) {
   const L = LV[levelIdx(lid)]; title('Level-Test ' + lid);
-  let items = []; L.units.forEach(u => items = items.concat(shuffle(exItems(u)).slice(0, 4)));
+  let items = []; const per = L.units.length > 6 ? 3 : 4; L.units.forEach(u => items = items.concat(shuffle(exItems(u)).slice(0, per)));
   runner(items, { mode: 'test', onEnd(r) {
     const units = {}; r.res.forEach(x => { const a = units[x.it.unit] || (units[x.it.unit] = [0, 0]); a[1]++; if (x.ok) a[0]++; });
     S.tests[lid] = { score: r.score, date: today(), by: r.by, units };
@@ -1440,7 +1989,7 @@ V.progress = { render() {
   if (ws) h += `<div class="card"><b>Tip for ${esc(ws.name)}</b><div class="small mute">${esc(ADVICE[ws.k])}</div></div>`;
   h += '<h3>Level tests & reports</h3><div class="lvtests">' + LV.map(L => {
     const T = S.tests[L.id], open = levelOpen(L.id);
-    return `<button ${open ? `data-go="${T ? 'report' : 'test'}:${L.id}"` : 'data-locked="1"'} ${open ? '' : 'style="opacity:.5"'}><b>${L.id}</b><span>${!open ? '🔒 locked' : T ? 'Report · ' + T.score + '%' : 'Start test (' + L.units.length * 4 + ' tasks)'}</span></button>`;
+    return `<button ${open ? `data-go="${T ? 'report' : 'test'}:${L.id}"` : 'data-locked="1"'} ${open ? '' : 'style="opacity:.5"'}><b>${L.id}</b><span>${!open ? '🔒 locked' : T ? 'Report · ' + T.score + '%' : 'Start test (' + L.units.length * (L.units.length > 6 ? 3 : 4) + ' tasks)'}</span></button>`;
   }).join('') + '</div><p class="small mute">Pass a level test with 60% to unlock the next level early. These are practice tests – official certificates come from Goethe-Institut, telc or ÖSD exams.</p>';
   app.innerHTML = h; bindGo();
   $$('[data-locked]').forEach(b => b.onclick = () => toast('This level is still locked.'));
